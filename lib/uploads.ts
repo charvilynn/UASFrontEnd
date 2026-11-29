@@ -75,6 +75,14 @@ export async function saveUploadedCover(
     .toString(36)
     .slice(2, 7)}.${ext}`;
 
+  if (process.env.VERCEL) {
+    const mime = ext === "jpg" ? "image/jpeg" : `image/${ext}`;
+    return {
+      ok: true,
+      coverPath: `data:${mime};base64,${buffer.toString("base64")}`,
+    };
+  }
+
   const uploadsDir = getUploadsDirectory();
   const fullPath = path.join(uploadsDir, uniqueName);
   fs.writeFileSync(fullPath, buffer);

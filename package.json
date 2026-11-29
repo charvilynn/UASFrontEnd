@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "postinstall": "prisma generate",
+    "vercel-build": "prisma generate && prisma db push && tsx scripts/seed-if-empty.ts && next build",
     "db:setup": "prisma db push && prisma generate && tsx scripts/seed.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "prisma db push --force-reset && tsx scripts/seed.ts"

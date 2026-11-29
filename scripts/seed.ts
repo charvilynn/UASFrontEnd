@@ -95,40 +95,51 @@ async function downloadCoverIfPossible(
 }
 
 async function main() {
-  console.log("Memulai proses seeding database SQLite Charvlibrary...");
+  console.log("Memulai proses seeding database Charvlibrary...");
 
-  await prisma.contactMessage.deleteMany();
-  await prisma.faq.deleteMany();
-  await prisma.clubDiscussion.deleteMany();
-  await prisma.readingClub.deleteMany();
-  await prisma.eventRsvp.deleteMany();
-  await prisma.event.deleteMany();
-  await prisma.blogComment.deleteMany();
-  await prisma.blogPost.deleteMany();
-  await prisma.notification.deleteMany();
-  await prisma.fine.deleteMany();
-  await prisma.readingHistory.deleteMany();
-  await prisma.readingGoal.deleteMany();
-  await prisma.shelfBook.deleteMany();
-  await prisma.shelf.deleteMany();
-  await prisma.review.deleteMany();
-  await prisma.wishlist.deleteMany();
-  await prisma.borrowCartItem.deleteMany();
-  await prisma.loan.deleteMany();
-  await prisma.collectionBook.deleteMany();
-  await prisma.collection.deleteMany();
-  await prisma.bookCategory.deleteMany();
-  await prisma.bookAuthor.deleteMany();
-  await prisma.book.deleteMany();
-  await prisma.category.deleteMany();
-  await prisma.author.deleteMany();
-  await prisma.publisher.deleteMany();
-  await prisma.otpCode.deleteMany();
-  await prisma.loginHistory.deleteMany();
-  await prisma.userSession.deleteMany();
-  await prisma.userPreference.deleteMany();
-  await prisma.user.deleteMany();
-  await prisma.$executeRawUnsafe("DELETE FROM sqlite_sequence");
+  try {
+    await prisma.$executeRawUnsafe(`
+      TRUNCATE TABLE
+        contact_messages, faqs, club_discussions, reading_clubs, event_rsvps, events,
+        blog_comments, blog_posts, notifications, fines, reading_history, reading_goals,
+        shelf_books, shelves, reviews, wishlists, borrow_cart, loans, collection_books,
+        collections, book_categories, book_authors, books, categories, authors, publishers,
+        otp_codes, login_history, user_sessions, user_preferences, users
+      RESTART IDENTITY CASCADE
+    `);
+  } catch {
+    await prisma.contactMessage.deleteMany();
+    await prisma.faq.deleteMany();
+    await prisma.clubDiscussion.deleteMany();
+    await prisma.readingClub.deleteMany();
+    await prisma.eventRsvp.deleteMany();
+    await prisma.event.deleteMany();
+    await prisma.blogComment.deleteMany();
+    await prisma.blogPost.deleteMany();
+    await prisma.notification.deleteMany();
+    await prisma.fine.deleteMany();
+    await prisma.readingHistory.deleteMany();
+    await prisma.readingGoal.deleteMany();
+    await prisma.shelfBook.deleteMany();
+    await prisma.shelf.deleteMany();
+    await prisma.review.deleteMany();
+    await prisma.wishlist.deleteMany();
+    await prisma.borrowCartItem.deleteMany();
+    await prisma.loan.deleteMany();
+    await prisma.collectionBook.deleteMany();
+    await prisma.collection.deleteMany();
+    await prisma.bookCategory.deleteMany();
+    await prisma.bookAuthor.deleteMany();
+    await prisma.book.deleteMany();
+    await prisma.category.deleteMany();
+    await prisma.author.deleteMany();
+    await prisma.publisher.deleteMany();
+    await prisma.otpCode.deleteMany();
+    await prisma.loginHistory.deleteMany();
+    await prisma.userSession.deleteMany();
+    await prisma.userPreference.deleteMany();
+    await prisma.user.deleteMany();
+  }
 
   const adminPasswordHash = await bcrypt.hash("AdminCharv2026!", 10);
   const memberPasswordHash = await bcrypt.hash("MemberCharv2026!", 10);
